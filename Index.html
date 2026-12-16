@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deutsch für Pflege: Learning Hub</title>
+    <style>
+        :root {
+            --slate-blue: #4A6274;
+            --clinical-teal: #008080;
+            --light-teal: #E0F2F1;
+            --warm-amber: #FFB300;
+            --bg-color: #F4F7F9;
+            --text-main: #333;
+            --white: #FFF;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--slate-blue);
+            color: var(--white);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            font-style: italic;
+            color: #DDE5EB;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Tabs Navigation */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            background: var(--white);
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--slate-blue);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .tab-btn:hover {
+            background: var(--light-teal);
+        }
+
+        .tab-btn.active {
+            background: var(--clinical-teal);
+            color: var(--white);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Module 1: Dialogue Builder */
+        .scenario-box {
+            background: var(--light-teal);
+            padding: 20px;
+            border-left: 5px solid var(--clinical-teal);
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            padding: 15px;
+            border: 2px solid #E0E0E0;
+            background: var(--white);
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.2s;
+        }
+
+        .option-btn:hover {
+            border-color: var(--clinical-teal);
+        }
+
+        .feedback {
+            margin-top: 15px;
+            font-weight: bold;
+            display: none;
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        .feedback.correct {
+            background-color: #D4EDDA;
+            color: #155724;
+            display: block;
+        }
+
+        .feedback.incorrect {
+            background-color: #F8D7DA;
+            color: #721C24;
+            display: block;
+        }
+
+        .next-btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: var(--slate-blue);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            display: none;
+        }
+
+        /* Module 2: Checklist */
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding: 15px;
+            border: 1px solid #EEE;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+        
+        .checklist-item:hover {
+            background-color: #FAFAFA;
+            border-color: var(--warm-amber);
+        }
+
+        .checklist-item input {
+            margin-top: 5px;
+            margin-right: 15px;
+            transform: scale(1.5);
+            cursor: pointer;
+        }
+
+        /* Module 3: Flashcards */
+        .flashcard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .flashcard {
+            background-color: transparent;
+            width: 100%;
+            height: 150px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+
+        .flashcard.is-flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .flashcard-front {
+            background-color: var(--white);
+            color: var(--slate-blue);
+            border: 2px solid var(--slate-blue);
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .flashcard-back {
+            background-color: var(--slate-blue);
+            color: var(--white);
+            transform: rotateY(180deg);
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🩺 Deutsch für Pflege: Patient Admission Hub</h1>
+        <p>Interactive Learning for Clinical German & Cultural Care</p>
+    </header>
+
+    <div class="container">
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('tab-dialogue')">💬 Dialogue Builder</button>
+            <button class="tab-btn" onclick="openTab('tab-culture')">🌍 Cultural Care</button>
+            <button class="tab-btn" onclick="openTab('tab-vocab')">📚 Flashcards</button>
+        </div>
+
+        <!-- Tab 1: Interactive Dialogue -->
+        <div id="tab-dialogue" class="tab-content active">
+            <h2>Patient Admission (Aufnahmegespräch)</h2>
+            <p>Select the correct professional German phrase to progress through the admission scenario.</p>
+            
+            <div id="step1" class="scenario-step">
+                <div class="scenario-box">
+                    <strong>Step 1:</strong> You enter the patient's room to begin the admission process. How do you properly introduce yourself and state your purpose?
+                </div>
+                <div class="options-container">
+                    <button class="option-btn" onclick="checkAnswer('step1', false)">"Guten Morgen. Was machen Sie hier im Krankenhaus?"</button>
+                    <button class="option-btn" onclick="checkAnswer('step1', true)">"Guten Tag... Ich bin Schwester/Pfleger... Ich möchte jetzt das Aufnahmegespräch führen."</button>
+                </div>
+                <div class="feedback" id="feedback-step1"></div>
+                <button class="next-btn" id="next-step1" onclick="nextStep('step1', 'step2')">Next Step ➔</button>
+            </div>
+
+            <div id="step2" class="scenario-step" style="display:none;">
+                <div class="scenario-box">
+                    <strong>Step 2:</strong> You need to ask the patient if they brought their medical findings or X-rays from home. What do you say?
+                </div>
+                <div class="options-container">
+                    <button class="option-btn" onclick="checkAnswer('step2', true)">"Gibt es Untersuchungsbefunde oder Röntgenbilder, die Sie von zu Hause mitgebracht haben?"</button>
+                    <button class="option-btn" onclick="checkAnswer('step2', false)">"Wo sind Ihre Papiere und Bilder für den Arzt?"</button>
+                </div>
+                <div class="feedback" id="feedback-step2"></div>
+                <button class="next-btn" id="next-step2" onclick="nextStep('step2', 'step3')">Next Step ➔</button>
+            </div>
+
+            <div id="step3" class="scenario-step" style="display:none;">
+                <div class="scenario-box">
+                    <strong>Step 3:</strong> Inform the patient about leaving the ward to ensure safety and ward rules.
+                </div>
+                <div class="options-container">
+                    <button class="option-btn" onclick="checkAnswer('step3', false)">"Sie dürfen Ihr Zimmer nicht verlassen, bleiben Sie im Bett."</button>
+                    <button class="option-btn" onclick="checkAnswer('step3', true)">"Bitte sagen Sie uns Bescheid, wenn Sie die Station verlassen."</button>
+                </div>
+                <div class="feedback" id="feedback-step3"></div>
+                <button class="next-btn" id="next-step3" onclick="alert('Module Complete! Excellent work.')">Finish Module ✔️</button>
+            </div>
+        </div>
+
+        <!-- Tab 2: Cultural Checklist -->
+        <div id="tab-culture" class="tab-content">
+            <h2>Kultursensible Pflege (Cultural Care Checklist)</h2>
+            <p>Based on the patient biography (Biografiebogen), review the specific cultural needs to ensure comfort and respect during care.</p>
+            
+            <div class="checklist-item">
+                <input type="checkbox" id="chk1">
+                <label for="chk1">
+                    <strong>Dietary Needs (Ernährung):</strong> Provide a Halal diet (Halal-Kost) and ensure meals are completely free of pork (schweinefleischfreie Kost) and alcohol.
+                </label>
+            </div>
+            
+            <div class="checklist-item">
+                <input type="checkbox" id="chk2">
+                <label for="chk2">
+                    <strong>Hygiene Preferences (Körperpflege):</strong> Avoid using a washbasin with standing water (keine Waschschüssel mit stehendem Wasser). Use running water from the tap or shower (fließendes Wasser) instead.
+                </label>
+            </div>
+
+            <div class="checklist-item">
+                <input type="checkbox" id="chk3">
+                <label for="chk3">
+                    <strong>Modesty & Privacy (Intimsphäre):</strong> Ensure care is provided only by female nursing staff (weibliche Pflegekraft) and allow the patient to cover her head with a headscarf (Kopftuch).
+                </label>
+            </div>
+
+            <div class="checklist-item">
+                <input type="checkbox" id="chk4">
+                <label for="chk4">
+                    <strong>Spiritual Needs (Religion):</strong> Inform the patient about the hospital's meditation and prayer room (Gebetsraum) for their daily prayers and ritual washings (Waschungen).
+                </label>
+            </div>
+        </div>
+
+        <!-- Tab 3: Flashcards -->
+        <div id="tab-vocab" class="tab-content">
+            <h2>Clinical Vocabulary Flashcards</h2>
+            <p>Click on a card to reveal the English translation and context.</p>
+            
+            <div class="flashcard-grid">
+                <!-- Card 1 -->
+                <div class="flashcard" onclick="this.classList.toggle('is-flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            der Befund
+                        </div>
+                        <div class="flashcard-back">
+                            <strong>Medical Findings / Test Results</strong><br>
+                            e.g., "Gibt es Untersuchungsbefunde?"
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flashcard" onclick="this.classList.toggle('is-flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            das Röntgenbild
+                        </div>
+                        <div class="flashcard-back">
+                            <strong>X-Ray Image</strong><br>
+                            e.g., "...die Sie von zu Hause mitgebracht haben?"
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flashcard" onclick="this.classList.toggle('is-flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            einweisen
+                        </div>
+                        <div class="flashcard-back">
+                            <strong>To admit / to refer</strong><br>
+                            e.g., "Wissen Sie, warum Ihr Arzt Sie eingewiesen hat?"
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="flashcard" onclick="this.classList.toggle('is-flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            die Angehörigen
+                        </div>
+                        <div class="flashcard-back">
+                            <strong>Relatives / Next of Kin</strong><br>
+                            e.g., "Haben Sie Angehörige, die wir bei Fragen anrufen können?"
+                        </div>
+                    </div>
+                </div>
+                
+                 <!-- Card 5 -->
+                 <div class="flashcard" onclick="this.classList.toggle('is-flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            das Kopftuch
+                        </div>
+                        <div class="flashcard-back">
+                            <strong>Headscarf</strong><br>
+                            Crucial vocabulary for culturally sensitive modesty care.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // Tab switching logic
+        function openTab(tabId) {
+            // Hide all tabs
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // Remove active class from buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Show selected tab
+            document.getElementById(tabId).classList.add('active');
+            
+            // Add active class to the clicked button
+            event.currentTarget.classList.add('active');
+        }
+
+        // Dialogue builder logic
+        function checkAnswer(stepId, isCorrect) {
+            const feedbackEl = document.getElementById(`feedback-${stepId}`);
+            const nextBtn = document.getElementById(`next-${stepId}`);
+            
+            if (isCorrect) {
+                feedbackEl.textContent = "✅ Correct! This is the professional way to communicate.";
+                feedbackEl.className = "feedback correct";
+                nextBtn.style.display = "inline-block";
+            } else {
+                feedbackEl.textContent = "❌ Incorrect. That phrase is either unprofessional or factually wrong. Try again!";
+                feedbackEl.className = "feedback incorrect";
+                nextBtn.style.display = "none";
+            }
+        }
+
+        function nextStep(currentStepId, nextStepId) {
+            document.getElementById(currentStepId).style.display = 'none';
+            document.getElementById(nextStepId).style.display = 'block';
+        }
+    </script>
+</body>
+</html>
