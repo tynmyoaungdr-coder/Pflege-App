@@ -1,455 +1,1861 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Deutsch für Pflege: Learning Hub</title>
-    <style>
-        :root {
-            --slate-blue: #4A6274;
-            --clinical-teal: #008080;
-            --light-teal: #E0F2F1;
-            --warm-amber: #FFB300;
-            --bg-color: #F4F7F9;
-            --text-main: #333;
-            --white: #FFF;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deutsch für Pflege — Interaktiver Lernhub (A2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #f7f9fb;
+      --bg-surface: #ffffff;
+      --bg-muted: #eef3f7;
+      --bg-accent-soft: #e6f4f1;
+      --bg-blue-soft: #e8f1fa;
+      --bg-amber-soft: #fef6e7;
+      --bg-rose-soft: #fdeeee;
+      
+      --text-primary: #142636;
+      --text-secondary: #4a6075;
+      --text-muted: #768a9e;
+      
+      --primary: #0f766e;       /* Clinical Teal */
+      --primary-hover: #0d625b;
+      --secondary: #2563eb;     /* Medical Blue */
+      --accent-warm: #d97706;
+      --accent-danger: #dc2626;
+      
+      --border-light: #e2e8f0;
+      --border-focus: #99f6e4;
+      
+      --shadow-sm: 0 2px 8px rgba(20, 38, 54, 0.04);
+      --shadow-md: 0 8px 24px rgba(20, 38, 54, 0.07);
+      --shadow-lg: 0 16px 36px rgba(20, 38, 54, 0.10);
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      
+      --transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            margin: 0;
-            padding: 0;
-            line-height: 1.6;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        header {
-            background-color: var(--slate-blue);
-            color: var(--white);
-            padding: 20px;
-            text-align: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
 
-        header h1 {
-            margin: 0;
-            font-size: 1.8rem;
-        }
+    h1, h2, h3, h4, .brand-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
+    }
 
-        header p {
-            margin: 5px 0 0;
-            font-style: italic;
-            color: #DDE5EB;
-        }
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+    }
 
-        .container {
-            max-width: 900px;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
 
-        /* Tabs Navigation */
-        .tabs {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 20px;
-            background: var(--white);
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
 
-        .tab-btn {
-            flex: 1;
-            padding: 15px;
-            border: none;
-            background: var(--white);
-            font-size: 1rem;
-            font-weight: bold;
-            color: var(--slate-blue);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            outline: none;
-        }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
 
-        .tab-btn:hover {
-            background: var(--light-teal);
-        }
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
 
-        .tab-btn.active {
-            background: var(--clinical-teal);
-            color: var(--white);
-        }
+    .level-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--bg-accent-soft);
+      color: var(--primary);
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(15, 118, 110, 0.2);
+    }
 
-        /* Tab Content */
-        .tab-content {
-            display: none;
-            background: var(--white);
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            animation: fadeIn 0.5s;
-        }
+    .nav-tabs {
+      display: flex;
+      gap: 0.4rem;
+      background: var(--bg-muted);
+      padding: 0.3rem;
+      border-radius: var(--radius-full);
+    }
 
-        .tab-content.active {
-            display: block;
-        }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-full);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    .nav-tab:hover {
+      color: var(--text-primary);
+    }
 
-        /* Module 1: Dialogue Builder */
-        .scenario-box {
-            background: var(--light-teal);
-            padding: 20px;
-            border-left: 5px solid var(--clinical-teal);
-            margin-bottom: 20px;
-            border-radius: 4px;
-        }
+    .nav-tab.active {
+      background: var(--bg-surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
 
-        .options-container {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+    .progress-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
 
-        .option-btn {
-            padding: 15px;
-            border: 2px solid #E0E0E0;
-            background: var(--white);
-            border-radius: 6px;
-            font-size: 1rem;
-            cursor: pointer;
-            text-align: left;
-            transition: 0.2s;
-        }
+    .progress-bar-mini {
+      width: 64px;
+      height: 6px;
+      background: var(--bg-muted);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
 
-        .option-btn:hover {
-            border-color: var(--clinical-teal);
-        }
+    .progress-fill-mini {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.4s ease;
+    }
 
-        .feedback {
-            margin-top: 15px;
-            font-weight: bold;
-            display: none;
-            padding: 10px;
-            border-radius: 4px;
-        }
+    /* Main Container */
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
 
-        .feedback.correct {
-            background-color: #D4EDDA;
-            color: #155724;
-            display: block;
-        }
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #eef7f6 100%);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      margin-bottom: 2.5rem;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
 
-        .feedback.incorrect {
-            background-color: #F8D7DA;
-            color: #721C24;
-            display: block;
-        }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(20, 184, 166, 0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
 
-        .next-btn {
-            margin-top: 15px;
-            padding: 10px 20px;
-            background: var(--slate-blue);
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            display: none;
-        }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      background: var(--bg-accent-soft);
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-full);
+      margin-bottom: 1rem;
+    }
 
-        /* Module 2: Checklist */
-        .checklist-item {
-            display: flex;
-            align-items: flex-start;
-            margin-bottom: 15px;
-            padding: 15px;
-            border: 1px solid #EEE;
-            border-radius: 6px;
-            transition: 0.3s;
-        }
-        
-        .checklist-item:hover {
-            background-color: #FAFAFA;
-            border-color: var(--warm-amber);
-        }
+    .hero h1 {
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-bottom: 0.85rem;
+    }
 
-        .checklist-item input {
-            margin-top: 5px;
-            margin-right: 15px;
-            transform: scale(1.5);
-            cursor: pointer;
-        }
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      max-width: 58ch;
+      margin-bottom: 1.5rem;
+    }
 
-        /* Module 3: Flashcards */
-        .flashcard-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-        }
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-full);
+      padding: 0.45rem 0.6rem 0.45rem 1.2rem;
+      max-width: 480px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
 
-        .flashcard {
-            background-color: transparent;
-            width: 100%;
-            height: 150px;
-            perspective: 1000px;
-            cursor: pointer;
-        }
+    .search-box:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.1);
+    }
 
-        .flashcard-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            text-align: center;
-            transition: transform 0.6s;
-            transform-style: preserve-3d;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            border-radius: 8px;
-        }
+    .search-box input {
+      border: none;
+      outline: none;
+      flex: 1;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      background: transparent;
+    }
 
-        .flashcard.is-flipped .flashcard-inner {
-            transform: rotateY(180deg);
-        }
+    .search-clear {
+      border: none;
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      display: none;
+    }
 
-        .flashcard-front, .flashcard-back {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            -webkit-backface-visibility: hidden;
-            backface-visibility: hidden;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            border-radius: 8px;
-            padding: 10px;
-            box-sizing: border-box;
-        }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
 
-        .flashcard-front {
-            background-color: var(--white);
-            color: var(--slate-blue);
-            border: 2px solid var(--slate-blue);
-            font-size: 1.2rem;
-            font-weight: bold;
-        }
+    .stat-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      transition: var(--transition);
+    }
 
-        .flashcard-back {
-            background-color: var(--slate-blue);
-            color: var(--white);
-            transform: rotateY(180deg);
-            font-size: 1rem;
-        }
-    </style>
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Section Headers */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Learning Paths */
+    .paths-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .path-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      text-align: left;
+    }
+
+    .path-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .path-card.active-filter {
+      border-color: var(--primary);
+      background: #f2fbf9;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    .path-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .path-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+
+    .path-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-full);
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+    }
+
+    .path-card h3 {
+      font-size: 1.02rem;
+      color: var(--text-primary);
+    }
+
+    .path-card p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Topic Modules Grid */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .module-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      animation: fadeUp 0.4s ease both;
+    }
+
+    .module-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: #cbd5e1;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .module-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.9rem;
+    }
+
+    .module-number {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      background: var(--bg-accent-soft);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+    }
+
+    .module-pages {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .module-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--text-primary);
+    }
+
+    .module-desc {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.15rem;
+    }
+
+    .lesson-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .lesson-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-base);
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .lesson-btn:hover {
+      background: var(--bg-accent-soft);
+      border-color: rgba(15, 118, 110, 0.25);
+    }
+
+    .lesson-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .lesson-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .lesson-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .lesson-status {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .lesson-status.done {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .module-footer {
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .ausstieg-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--bg-blue-soft);
+      color: var(--secondary);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 0.75rem;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+
+    .ausstieg-chip:hover {
+      background: #dbeafe;
+    }
+
+    /* Views Switcher */
+    .view-section {
+      display: none;
+    }
+    .view-section.active {
+      display: block;
+    }
+
+    /* Vocabulary Explorer View */
+    .vocab-controls {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--radius-full);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-chip.active, .filter-chip:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .flashcard {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .flashcard:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .flashcard-category {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .flashcard-term {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0.5rem 0;
+    }
+
+    .flashcard-latin {
+      font-size: 0.82rem;
+      font-style: italic;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .flashcard-def {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 0.5rem;
+      padding-top: 0.5rem;
+      border-top: 1px dashed var(--border-light);
+      display: none;
+    }
+
+    .flashcard.revealed .flashcard-def {
+      display: block;
+    }
+
+    .flashcard-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      align-self: flex-end;
+    }
+
+    /* Interactive Practice / Quiz View */
+    .practice-container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .quiz-question {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      color: var(--text-primary);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .quiz-option {
+      text-align: left;
+      padding: 1rem 1.2rem;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      background: var(--bg-base);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--bg-accent-soft);
+    }
+
+    .quiz-option.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .quiz-option.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .quiz-feedback {
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-muted);
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      margin-bottom: 1.25rem;
+      display: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.7rem 1.4rem;
+      border-radius: var(--radius-full);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Lesson Drawer / Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 1.35rem 1.75rem;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      background: linear-gradient(to right, #ffffff, #f3faf9);
+    }
+
+    .modal-close {
+      background: var(--bg-muted);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      transition: var(--transition);
+    }
+
+    .modal-close:hover {
+      background: #e2e8f0;
+      color: var(--text-primary);
+    }
+
+    .modal-body {
+      padding: 1.75rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .detail-block h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 0.65rem;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .vocab-pill {
+      background: var(--bg-base);
+      border: 1px solid var(--border-light);
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .phrase-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .phrase-item {
+      background: var(--bg-blue-soft);
+      border-left: 3px solid var(--secondary);
+      padding: 0.65rem 0.95rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .clinical-note {
+      background: var(--bg-amber-soft);
+      border-left: 3px solid var(--accent-warm);
+      padding: 0.85rem 1rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.88rem;
+      color: #78350f;
+    }
+
+    .modal-footer {
+      padding: 1rem 1.75rem;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-base);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 1.75rem;
+      }
+      .modules-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <h1>🩺 Deutsch für Pflege: Patient Admission Hub</h1>
-        <p>Interactive Learning for Clinical German & Cultural Care</p>
-    </header>
-
-    <div class="container">
-        <!-- Tab Navigation -->
-        <div class="tabs">
-            <button class="tab-btn active" onclick="openTab('tab-dialogue')">💬 Dialogue Builder</button>
-            <button class="tab-btn" onclick="openTab('tab-culture')">🌍 Cultural Care</button>
-            <button class="tab-btn" onclick="openTab('tab-vocab')">📚 Flashcards</button>
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand" onclick="switchView('hub'); return false;">
+        <div class="brand-icon">+</div>
+        <div>
+          <div class="brand-title">Deutsch für Pflege <span class="level-badge">Niveau A2</span></div>
         </div>
+      </a>
 
-        <!-- Tab 1: Interactive Dialogue -->
-        <div id="tab-dialogue" class="tab-content active">
-            <h2>Patient Admission (Aufnahmegespräch)</h2>
-            <p>Select the correct professional German phrase to progress through the admission scenario.</p>
-            
-            <div id="step1" class="scenario-step">
-                <div class="scenario-box">
-                    <strong>Step 1:</strong> You enter the patient's room to begin the admission process. How do you properly introduce yourself and state your purpose?
-                </div>
-                <div class="options-container">
-                    <button class="option-btn" onclick="checkAnswer('step1', false)">"Guten Morgen. Was machen Sie hier im Krankenhaus?"</button>
-                    <button class="option-btn" onclick="checkAnswer('step1', true)">"Guten Tag... Ich bin Schwester/Pfleger... Ich möchte jetzt das Aufnahmegespräch führen."</button>
-                </div>
-                <div class="feedback" id="feedback-step1"></div>
-                <button class="next-btn" id="next-step1" onclick="nextStep('step1', 'step2')">Next Step ➔</button>
-            </div>
+      <nav class="nav-tabs" aria-label="Hauptnavigation">
+        <button class="nav-tab active" data-view="hub" onclick="switchView('hub')">Module & Lektionen</button>
+        <button class="nav-tab" data-view="vocab" onclick="switchView('vocab')">Fachwortschatz</button>
+        <button class="nav-tab" data-view="practice" onclick="switchView('practice')">Praxis-Check</button>
+      </nav>
 
-            <div id="step2" class="scenario-step" style="display:none;">
-                <div class="scenario-box">
-                    <strong>Step 2:</strong> You need to ask the patient if they brought their medical findings or X-rays from home. What do you say?
-                </div>
-                <div class="options-container">
-                    <button class="option-btn" onclick="checkAnswer('step2', true)">"Gibt es Untersuchungsbefunde oder Röntgenbilder, die Sie von zu Hause mitgebracht haben?"</button>
-                    <button class="option-btn" onclick="checkAnswer('step2', false)">"Wo sind Ihre Papiere und Bilder für den Arzt?"</button>
-                </div>
-                <div class="feedback" id="feedback-step2"></div>
-                <button class="next-btn" id="next-step2" onclick="nextStep('step2', 'step3')">Next Step ➔</button>
-            </div>
-
-            <div id="step3" class="scenario-step" style="display:none;">
-                <div class="scenario-box">
-                    <strong>Step 3:</strong> Inform the patient about leaving the ward to ensure safety and ward rules.
-                </div>
-                <div class="options-container">
-                    <button class="option-btn" onclick="checkAnswer('step3', false)">"Sie dürfen Ihr Zimmer nicht verlassen, bleiben Sie im Bett."</button>
-                    <button class="option-btn" onclick="checkAnswer('step3', true)">"Bitte sagen Sie uns Bescheid, wenn Sie die Station verlassen."</button>
-                </div>
-                <div class="feedback" id="feedback-step3"></div>
-                <button class="next-btn" id="next-step3" onclick="alert('Module Complete! Excellent work.')">Finish Module ✔️</button>
-            </div>
+      <div class="progress-pill" title="Abgeschlossene Lektionen">
+        <span id="progressText">0 / 24 Lektionen</span>
+        <div class="progress-bar-mini">
+          <div class="progress-fill-mini" id="progressBar"></div>
         </div>
-
-        <!-- Tab 2: Cultural Checklist -->
-        <div id="tab-culture" class="tab-content">
-            <h2>Kultursensible Pflege (Cultural Care Checklist)</h2>
-            <p>Based on the patient biography (Biografiebogen), review the specific cultural needs to ensure comfort and respect during care.</p>
-            
-            <div class="checklist-item">
-                <input type="checkbox" id="chk1">
-                <label for="chk1">
-                    <strong>Dietary Needs (Ernährung):</strong> Provide a Halal diet (Halal-Kost) and ensure meals are completely free of pork (schweinefleischfreie Kost) and alcohol.
-                </label>
-            </div>
-            
-            <div class="checklist-item">
-                <input type="checkbox" id="chk2">
-                <label for="chk2">
-                    <strong>Hygiene Preferences (Körperpflege):</strong> Avoid using a washbasin with standing water (keine Waschschüssel mit stehendem Wasser). Use running water from the tap or shower (fließendes Wasser) instead.
-                </label>
-            </div>
-
-            <div class="checklist-item">
-                <input type="checkbox" id="chk3">
-                <label for="chk3">
-                    <strong>Modesty & Privacy (Intimsphäre):</strong> Ensure care is provided only by female nursing staff (weibliche Pflegekraft) and allow the patient to cover her head with a headscarf (Kopftuch).
-                </label>
-            </div>
-
-            <div class="checklist-item">
-                <input type="checkbox" id="chk4">
-                <label for="chk4">
-                    <strong>Spiritual Needs (Religion):</strong> Inform the patient about the hospital's meditation and prayer room (Gebetsraum) for their daily prayers and ritual washings (Waschungen).
-                </label>
-            </div>
-        </div>
-
-        <!-- Tab 3: Flashcards -->
-        <div id="tab-vocab" class="tab-content">
-            <h2>Clinical Vocabulary Flashcards</h2>
-            <p>Click on a card to reveal the English translation and context.</p>
-            
-            <div class="flashcard-grid">
-                <!-- Card 1 -->
-                <div class="flashcard" onclick="this.classList.toggle('is-flipped')">
-                    <div class="flashcard-inner">
-                        <div class="flashcard-front">
-                            der Befund
-                        </div>
-                        <div class="flashcard-back">
-                            <strong>Medical Findings / Test Results</strong><br>
-                            e.g., "Gibt es Untersuchungsbefunde?"
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 2 -->
-                <div class="flashcard" onclick="this.classList.toggle('is-flipped')">
-                    <div class="flashcard-inner">
-                        <div class="flashcard-front">
-                            das Röntgenbild
-                        </div>
-                        <div class="flashcard-back">
-                            <strong>X-Ray Image</strong><br>
-                            e.g., "...die Sie von zu Hause mitgebracht haben?"
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 3 -->
-                <div class="flashcard" onclick="this.classList.toggle('is-flipped')">
-                    <div class="flashcard-inner">
-                        <div class="flashcard-front">
-                            einweisen
-                        </div>
-                        <div class="flashcard-back">
-                            <strong>To admit / to refer</strong><br>
-                            e.g., "Wissen Sie, warum Ihr Arzt Sie eingewiesen hat?"
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 4 -->
-                <div class="flashcard" onclick="this.classList.toggle('is-flipped')">
-                    <div class="flashcard-inner">
-                        <div class="flashcard-front">
-                            die Angehörigen
-                        </div>
-                        <div class="flashcard-back">
-                            <strong>Relatives / Next of Kin</strong><br>
-                            e.g., "Haben Sie Angehörige, die wir bei Fragen anrufen können?"
-                        </div>
-                    </div>
-                </div>
-                
-                 <!-- Card 5 -->
-                 <div class="flashcard" onclick="this.classList.toggle('is-flipped')">
-                    <div class="flashcard-inner">
-                        <div class="flashcard-front">
-                            das Kopftuch
-                        </div>
-                        <div class="flashcard-back">
-                            <strong>Headscarf</strong><br>
-                            Crucial vocabulary for culturally sensitive modesty care.
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+      </div>
     </div>
+  </header>
 
-    <!-- Application Logic -->
-    <script>
-        // Tab switching logic
-        function openTab(tabId) {
-            // Hide all tabs
-            const contents = document.querySelectorAll('.tab-content');
-            contents.forEach(content => content.classList.remove('active'));
+  <main>
+    <!-- VIEW 1: LEARNING HUB (MODULES & PATHS) -->
+    <section id="view-hub" class="view-section active">
+      <div class="hero">
+        <div>
+          <div class="hero-eyebrow">Menschen im Beruf · Pflege A2</div>
+          <h1>Sicher kommunizieren im Klinik- und Pflegealltag</h1>
+          <p>Entdecken Sie alle 8 Module und 24 praxisnahen Lektionen: von der Dienstübergabe über Vitalwertkontrolle und Pflegeplanung bis hin zu Notfällen und Hygienestandards.</p>
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Thema, Fachbegriff oder Lektion suchen (z. B. Thrombose, Blutdruck, COPD)..." oninput="handleSearch(this.value)" />
+            <button class="search-clear" id="searchClear" onclick="clearSearch()">Zurücksetzen</button>
+          </div>
+        </div>
 
-            // Remove active class from buttons
-            const buttons = document.querySelectorAll('.tab-btn');
-            buttons.forEach(btn => btn.classList.remove('active'));
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="stat-num">8</div>
+            <div class="stat-label">Thematische Module</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">24</div>
+            <div class="stat-label">Praxislektionen</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">4</div>
+            <div class="stat-label">Klinische Lernpfade</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">A2</div>
+            <div class="stat-label">Berufssprachniveau</div>
+          </div>
+        </div>
+      </div>
 
-            // Show selected tab
-            document.getElementById(tabId).classList.add('active');
-            
-            // Add active class to the clicked button
-            event.currentTarget.classList.add('active');
-        }
+      <!-- Learning Paths -->
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Empfohlene Lernpfade</h2>
+          <p class="section-subtitle">Filtern Sie die Module nach Ihrem aktuellen Arbeitsschwerpunkt</p>
+        </div>
+        <button class="filter-chip active" id="path-all" onclick="filterByPath('all')">Alle Module anzeigen</button>
+      </div>
 
-        // Dialogue builder logic
-        function checkAnswer(stepId, isCorrect) {
-            const feedbackEl = document.getElementById(`feedback-${stepId}`);
-            const nextBtn = document.getElementById(`next-${stepId}`);
-            
-            if (isCorrect) {
-                feedbackEl.textContent = "✅ Correct! This is the professional way to communicate.";
-                feedbackEl.className = "feedback correct";
-                nextBtn.style.display = "inline-block";
-            } else {
-                feedbackEl.textContent = "❌ Incorrect. That phrase is either unprofessional or factually wrong. Try again!";
-                feedbackEl.className = "feedback incorrect";
-                nextBtn.style.display = "none";
-            }
-        }
+      <div class="paths-grid">
+        <button class="path-card" id="path-station" onclick="filterByPath('station')">
+          <div class="path-top">
+            <div class="path-icon" style="background: var(--bg-blue-soft); color: var(--secondary);">🏥</div>
+            <span class="path-tag">Module 1 & 8</span>
+          </div>
+          <h3>Einstieg & Stationsalltag</h3>
+          <p>Pflegeberufe, Räume auf Station, Dienstübergabe, Ausbildung und hygienische Händedesinfektion.</p>
+        </button>
 
-        function nextStep(currentStepId, nextStepId) {
-            document.getElementById(currentStepId).style.display = 'none';
-            document.getElementById(nextStepId).style.display = 'block';
-        }
-    </script>
+        <button class="path-card" id="path-care" onclick="filterByPath('care')">
+          <div class="path-top">
+            <div class="path-icon" style="background: var(--bg-accent-soft); color: var(--primary);">🩺</div>
+            <span class="path-tag">Module 2 & 4</span>
+          </div>
+          <h3>Patientenversorgung & Alltag</h3>
+          <p>Hilfsmittel, Altenpflege, Kostformen, Klinikbetten beziehen, Schmerzerfassung und Ganzkörperwaschung.</p>
+        </button>
+
+        <button class="path-card" id="path-clinical" onclick="filterByPath('clinical')">
+          <div class="path-top">
+            <div class="path-icon" style="background: var(--bg-amber-soft); color: var(--accent-warm);">📊</div>
+            <span class="path-tag">Module 3 & 5</span>
+          </div>
+          <h3>Diagnostik, Vitalwerte & Medikamente</h3>
+          <p>Pflegeplanung (ABEDL®), Blutdruck & Fieber, COPD-Inhalation, Packungsbeilagen und Medikamente richten.</p>
+        </button>
+
+        <button class="path-card" id="path-emergency" onclick="filterByPath('emergency')">
+          <div class="path-top">
+            <div class="path-icon" style="background: var(--bg-rose-soft); color: var(--accent-danger);">🚑</div>
+            <span class="path-tag">Module 6 & 7</span>
+          </div>
+          <h3>Untersuchungen & Notfallmanagement</h3>
+          <p>Endoskopie, Blutabnahme, Laborproben, Sturzprotokoll, Bandscheiben-OP und Thromboseprophylaxe.</p>
+        </button>
+      </div>
+
+      <!-- Modules Grid -->
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Lernmodule im Überblick</h2>
+          <p class="section-subtitle" id="moduleCountText">Alle 8 Module werden angezeigt</p>
+        </div>
+      </div>
+
+      <div class="modules-grid" id="modulesGrid"></div>
+    </section>
+
+    <!-- VIEW 2: VOCABULARY EXPLORER -->
+    <section id="view-vocab" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Interaktiver Fachwortschatz & Medizinische Begriffe</h2>
+          <p class="section-subtitle">Klicken Sie auf eine Karte, um die fachsprachliche Bedeutung oder Erklärung einzublenden.</p>
+        </div>
+      </div>
+
+      <div class="vocab-controls" id="vocabFilters">
+        <button class="filter-chip active" onclick="filterVocab('all', this)">Alle Begriffe</button>
+        <button class="filter-chip" onclick="filterVocab('Anatomie & Symptome', this)">Anatomie & Symptome</button>
+        <button class="filter-chip" onclick="filterVocab('Vitalwerte & Diagnostik', this)">Vitalwerte & Diagnostik</button>
+        <button class="filter-chip" onclick="filterVocab('Arzneimittel & Therapie', this)">Arzneimittel & Therapie</button>
+        <button class="filter-chip" onclick="filterVocab('Pflege & Hygiene', this)">Pflege & Hygiene</button>
+      </div>
+
+      <div class="vocab-grid" id="vocabGrid"></div>
+    </section>
+
+    <!-- VIEW 3: INTERACTIVE PRACTICE -->
+    <section id="view-practice" class="view-section">
+      <div class="practice-container">
+        <div class="quiz-meta">
+          <span id="quizCounter">Frage 1 von 8</span>
+          <span id="quizScore">Punkte: 0</span>
+        </div>
+        <div class="quiz-question" id="quizQuestion">Lade Frage...</div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <div style="display: flex; justify-content: flex-end;">
+          <button class="btn-primary" id="quizNextBtn" onclick="nextQuestion()" style="display: none;">Nächste Frage →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LESSON DETAIL MODAL -->
+  <div class="modal-backdrop" id="lessonModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="module-number" id="modalBadge">Modul 1 · Lektion 1</span>
+          <h3 id="modalTitle" style="font-size: 1.4rem; margin-top: 0.4rem;">Titel der Lektion</h3>
+        </div>
+        <button class="modal-close" onclick="closeModal()" aria-label="Schließen">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="detail-block">
+          <h4>Lernziele & Kompetenzen</h4>
+          <p id="modalGoals" style="color: var(--text-secondary); font-size: 0.95rem;"></p>
+        </div>
+
+        <div class="detail-block">
+          <h4>Schlüsselwortschatz (Bildlexikon & Fachbegriffe)</h4>
+          <div class="tag-cloud" id="modalVocab"></div>
+        </div>
+
+        <div class="detail-block">
+          <h4>Wichtige Redemittel für die Praxis</h4>
+          <div class="phrase-list" id="modalPhrases"></div>
+        </div>
+
+        <div class="clinical-note" id="modalNote"></div>
+      </div>
+
+      <div class="modal-footer">
+        <span style="font-size: 0.82rem; color: var(--text-muted);" id="modalPageRef">Buchseiten: 8–11</span>
+        <button class="btn-primary" id="toggleCompleteBtn" onclick="toggleLessonComplete()">✓ Als gelernt markieren</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modulesData = [
+      {
+        id: 1,
+        title: "Im Krankenhaus",
+        pages: "Seiten 7–20",
+        path: "station",
+        desc: "Berufsbilder im Gesundheitswesen, Orientierung auf Station, Dienstübergabe und erste Krankheitsbilder.",
+        ausstieg: {
+          title: "Die Struktur eines Krankenhauses",
+          goals: "Organigramm eines Klinikums verstehen: Ärztlicher Direktor, Pflegedirektor (PD), Kaufmännischer Direktor, Pflegebereichsleitung (PBL) und Stationsleitung (STL).",
+          vocab: ["Pflegedirektor (PD)", "Pflegebereichsleitung (PBL)", "Stationsleitung (STL)", "Allgemeinstation", "Funktionsbereich"],
+          phrases: ["Als Pflegedirektor ist er der Chef von allen Pflege- und Funktionsbereichen.", "Zum Pflegebereich gehören mehrere Abteilungen und Stationen."],
+          note: "Berufskunde: Große Kliniken werden oft von einer dreiköpfigen Klinikleitung (Ärztlich, Pflegerisch, Kaufmännisch) geführt."
+        },
+        lessons: [
+          {
+            num: "L1",
+            title: "Pflegeberufe",
+            pages: "S. 8–11",
+            goals: "Von seinem Beruf und seiner Ausbildung erzählen; Pflegetätigkeiten beschreiben; Steckbriefe schreiben.",
+            vocab: ["Gesundheits- und Krankenpfleger/-in", "Altenpfleger/-in", "Hebamme / Entbindungspfleger", "Operationstechnische/r Assistent/-in (OTA)", "Anästhesietechnische/r Assistent/-in (ATA)", "Physiotherapeut/-in", "Ergotherapeut/-in", "Logopäde/Logopädin", "Stationshelfer/-in"],
+            phrases: ["Ich mache zurzeit eine Ausbildung als ...", "Ich betreue und unterstütze Frauen vor, bei und nach der Entbindung.", "Ich assistiere bei Narkosen und überwache Patienten im Aufwachraum."],
+            note: "Wortbildung: Fachgebiete wie Innere Medizin, Orthopädie, Unfallchirurgie, Geburtshilfe und HNO."
+          },
+          {
+            num: "L2",
+            title: "Auf Station",
+            pages: "S. 12–15",
+            goals: "Räume auf Station beschreiben; einen Auszug aus einem Mitarbeiterhandbuch lesen; den Stationsalltag und Schichtdienst erklären.",
+            vocab: ["Stationszimmer", "Pflegearbeitsraum", "Pflegedienstzimmer", "Geräteraum", "Teeküche", "Umkleide", "Rohrpostanlage", "Anamnesebogen", "Patientenkurve", "Dienstübergabe", "Patientenruf"],
+            phrases: ["Dienstübergaben und Besprechungen machen wir in der Teeküche / im Stationszimmer.", "Infusionen und Blutentnahmen bereiten wir im Pflegearbeitsraum vor.", "Der Frühdienst beginnt um 6:30 Uhr."],
+            note: "Grammatik-Fokus: Wechselpräpositionen mit liegen/legen, stehen/stellen und hängen (Dativ vs. Akkusativ)."
+          },
+          {
+            num: "L3",
+            title: "Gesundheitliche Probleme",
+            pages: "S. 16–19",
+            goals: "Patienten und ihre gesundheitlichen Probleme sowie Ressourcen beschreiben; einen Fachtext über Appendizitis verstehen.",
+            vocab: ["Appendizitis (Blinddarmentzündung)", "Appendektomie", "Wurmfortsatz (Appendix)", "Übelkeit (Nausea)", "Erbrechen (Emesis)", "Appetitlosigkeit (Inappetenz)", "Leukozyten", "Urinflasche", "kooperativ"],
+            phrases: ["Der Patient leidet unter starken Schmerzen im rechten Unterbauch.", "Er kann sein Gesicht und seinen Oberkörper selbstständig waschen.", "Er akzeptiert beim Ankleiden Hilfe / lehnt Hilfe ab."],
+            note: "Fachsprache-Tipp: Die Endung '-itis' bedeutet Entzündung, '-ektomie' bedeutet operative Entfernung."
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "Ältere Menschen",
+        pages: "Seiten 21–34",
+        path: "care",
+        desc: "Altersbedingte Einschränkungen, Hilfsmittel, Kontinenzförderung und Aktivierungsangebote in der Pflege.",
+        ausstieg: {
+          title: "Pflegeformen im Überblick",
+          goals: "Unterschiede zwischen stationärer Pflege (Pflegeheim, Kurzzeitpflege), teilstationärer Pflege (Tages-/Nachtpflege) und ambulanter/häuslicher Pflege verstehen.",
+          vocab: ["stationäre Pflege", "Kurzzeitpflege", "teilstationäre Pflege", "Tagespflege", "ambulanter Pflegedienst", "mobile soziale Dienste"],
+          phrases: ["Mit einem teilstationären Angebot möchte man die Selbstständigkeit so lange wie möglich erhalten.", "Der ambulante Pflegedienst schickt je nach Bedarf eine Pflegefachkraft ins Haus."],
+          note: "Gesellschaft: Immer mehr ältere Menschen möchten so lange wie möglich in ihren 'eigenen vier Wänden' leben."
+        },
+        lessons: [
+          {
+            num: "L4",
+            title: "Hilfsmittel",
+            pages: "S. 22–25",
+            goals: "Über Hilfsmittel sprechen; Sturzrisiken und Maßnahmen zur Sturzprophylaxe verstehen; Hilfe anbieten.",
+            vocab: ["Rollator", "Gehstock", "(Unterarm-)Gehstütze", "Gehbock", "Rollstuhl", "Hörgerät", "Lupe", "Zahn-/Bein-/Augenprothese", "(Rücken-)Orthese", "Toilettenstuhl", "Inkontinenzvorlage", "Orientierungslicht"],
+            phrases: ["Benötigt Ihr Vater irgendwelche Hilfsmittel?", "Soll ich Ihnen Ihre Lupe bringen?", "Wichtige Maßnahmen zur Sturzprophylaxe sind Bewegungs- und Gleichgewichtsübungen."],
+            note: "Sturzprophylaxe: Freie Wege ohne Stolperfallen, feste Schuhe, gute Beleuchtung und Seh-/Gehhilfen nutzen."
+          },
+          {
+            num: "L5",
+            title: "Ausscheidungsorgane",
+            pages: "S. 26–29",
+            goals: "Physiologie der Niere und Blasenentleerung verstehen; Patienten zu Beckenbodentraining anleiten.",
+            vocab: ["Niere (Ren)", "Harnleiter (Ureter)", "Harnblase (Vesica urinaria)", "Harnröhre (Urethra)", "Primärharn / Sekundärharn", "Wasserlassen (Miktion)", "Harninkontinenz", "Schließmuskel", "Beckenboden"],
+            phrases: ["Sie befinden sich in Rückenlage, Ihre Knie sind angewinkelt.", "Beim Ausatmen heben Sie das Becken leicht an und spannen die Muskulatur an.", "Beim Einatmen legen Sie das Becken Wirbel für Wirbel ab."],
+            note: "Kommunikation: Im Patientengespräch sachliche Begriffe wie 'Wasserlassen' oder 'urinieren' statt Umgangssprache verwenden."
+          },
+          {
+            num: "L6",
+            title: "Beschäftigungen",
+            pages: "S. 30–33",
+            goals: "Bewohner über Beschäftigungsangebote informieren und zum Mitmachen einladen; Flyer einer Tagespflege auswerten.",
+            vocab: ["Gedächtnistraining", "Sitzgymnastik / Sitztanz", "Snoezelen®", "Lichttherapie", "Hundebesuchsdienst", "Fahrdienst", "Schlaganfall (Apoplex)", "Mangelernährung (Kachexie)", "Ulcus cruris"],
+            phrases: ["Wir machen gleich Gedächtnistraining. Möchten Sie mitmachen?", "Am Nachmittag backen wir Kuchen. Wollen Sie uns dabei helfen?", "Morgen kommt der Hundebesuchsdienst. Interessiert Sie das?"],
+            note: "Aktivierende Pflege: Hauswirtschaftliche Tätigkeiten wie Tisch decken oder Pflanzen gießen fördern Selbstwert und Alltagskompetenz."
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "Messgeräte und Maßeinheiten",
+        pages: "Seiten 35–48",
+        path: "clinical",
+        desc: "Strukturierte Pflegeplanung, Kontrolle von Vitalzeichen (RR, Puls, Temperatur) und Fieberpflege.",
+        ausstieg: {
+          title: "Monika Krohwinkel und die ABEDL®",
+          goals: "Das Strukturmodell der Aktivitäten, Beziehungen und existentiellen Erfahrungen des Lebens (ABEDL®) und die ressourcenorientierte Pflege kennenlernen.",
+          vocab: ["ABEDL®", "ressourcenorientierte Pflege", "Pflegeprozess", "vitale Funktionen", "existenzielle Erfahrungen"],
+          phrases: ["Mithilfe der ABEDL kann man Pflegeprobleme und Ressourcen einer Person schnell erfassen.", "Pflegende sollen auf die aktive Mithilfe achten und Ressourcen fördern."],
+          note: "Pflegetheorie: Neben Defiziten (z. B. nicht sprechen können) werden immer vorhandene Fähigkeiten (z. B. auf Dinge zeigen) dokumentiert."
+        },
+        lessons: [
+          {
+            num: "L7",
+            title: "Pflegeprobleme, -ressourcen, -ziele",
+            pages: "S. 36–39",
+            goals: "Eine Pflegeplanung verstehen und formulieren (Probleme, Ressourcen, Nah-/Fernziele, Maßnahmen).",
+            vocab: ["Pflegeplanung", "Nahziel / Fernziel", "Diabetes mellitus", "Blutzuckerwert (BZ)", "Blutzuckerschwankung", "Insulin spritzen", "Body-Mass-Index (BMI)", "Essen auf Rädern", "Seelsorger"],
+            phrases: ["Fernziel: Vermeidung von Folgeerkrankungen durch einen erhöhten Blutzucker.", "Die Pflegekraft motiviert den Patienten zur Einhaltung der Diät.", "Sie wiegt den Patienten regelmäßig und dokumentiert das Gewicht."],
+            note: "Abkürzungen in der Doku: P (Problem), R (Ressource), Z (Ziel), M (Maßnahme), BZ (Blutzucker), ggf. (gegebenenfalls)."
+          },
+          {
+            num: "L8",
+            title: "Vitalwerte kontrollieren",
+            pages: "S. 40–43",
+            goals: "Patienten bei der Messung von Blutdruck, Puls und Temperatur anleiten; Hypertonie und Hypotonie unterscheiden.",
+            vocab: ["Vitalwerte", "Blutdruckmanschette", "Systole / Diastole", "Hypertonie (Bluthochdruck)", "Hypotonie (niedriger Blutdruck)", "Tachykardie (> 90/min)", "Bradykardie (< 60/min)", "Ohrthermometer", "Schutzhülle"],
+            phrases: ["Machen Sie bitte Ihren Oberarm frei und drehen Sie Ihre Hand nach oben.", "Legen Sie Ihren Arm entspannt und leicht angewinkelt auf Herzhöhe ab.", "Ihr Blutdruck ist 158 zu 103 mmHg. Das ist erhöht."],
+            note: "Richtwerte: Hypertonie liegt bei dauerhaft über 140/90 mmHg; Hypotonie unter 105/60 mmHg. RR steht für Riva-Rocci."
+          },
+          {
+            num: "L9",
+            title: "Fieber und Begleitsymptome",
+            pages: "S. 44–47",
+            goals: "Temperaturstufen und Fieberverläufe beschreiben; Pflegemaßnahmen bei Fieberanstieg, -höhe und -abfall anwenden.",
+            vocab: ["subfebrile Temperatur (37,5–38 °C)", "Schüttelfrost", "Gänsehaut", "Wadenwickel", "Elektrolyte", "Atemfrequenz", "fiebersenkend", "axillar / oral / rektal / aurikulär"],
+            phrases: ["Bei Fieberanstieg mit Schüttelfrost führen Pflegekräfte Wärme zu und verordnen Bettruhe.", "Bei Fieberhöhe helfen kühlende Maßnahmen wie Wadenwickel und gedämpftes Licht.", "Nach starkem Schwitzen wechseln wir die nasse Bettwäsche."],
+            note: "Phasenpflege: Niemals Wadenwickel anwenden, solange der Patient friert oder kalte Füße hat (Fieberanstieg)!"
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "Bei Patienten",
+        pages: "Seiten 49–62",
+        path: "care",
+        desc: "Ernährungsformen in der Klinik, Mobilisation und Bettenmachen bei Bettlägerigkeit sowie Schmerzmanagement.",
+        ausstieg: {
+          title: "Stationäre Aufnahmegründe in Deutschland",
+          goals: "Häufige klinische Einweisungsgründe nach Geschlecht und Alter kennenlernen (KHK, Herzinfarkt, Tumorerkrankungen, Frakturen).",
+          vocab: ["koronare Herzkrankheit (KHK)", "Myokardinfarkt", "Herzinsuffizienz", "Femurfraktur", "Cholelithiasis (Gallensteine)", "Hernia inguinalis (Leistenbruch)"],
+          phrases: ["Zu den häufigsten Gründen zählen Folgeerkrankungen der koronaren Herzkrankheit.", "Bei älteren Frauen führen Stürze häufig zu einer Oberschenkelfraktur."],
+          note: "Statistik: Herz-Kreislauf-Erkrankungen betreffen Männer und Frauen etwa gleich häufig."
+        },
+        lessons: [
+          {
+            num: "L10",
+            title: "Kostformen",
+            pages: "S. 50–53",
+            goals: "Verschiedene Klinik-Kostformen unterscheiden; Ernährungsanamnese erheben und Patienten beim Essen unterstützen.",
+            vocab: ["Aufbaukost", "Schonkost / Leichte Vollkost", "Pürierte Kost", "Wunschkost", "Salzarme Kost", "Nahrungskarenz", "parenteral", "Schnabelbecher", "Essen eingeben", "Nahrungsmittelunverträglichkeit"],
+            phrases: ["Haben Sie irgendwelche Allergien oder Nahrungsmittelunverträglichkeiten?", "Dürfen Sie bestimmte Nahrungsmittel aus religiösen Gründen nicht essen?", "Haben Sie beim Kauen oder Schlucken Beschwerden?"],
+            note: "Sprachgebrauch: Bei Erwachsenen sagt man nicht 'füttern', sondern 'das Essen anreichen' oder 'das Essen eingeben'."
+          },
+          {
+            num: "L11",
+            title: "Betten machen",
+            pages: "S. 54–57",
+            goals: "Funktionen eines Klinikbetts erklären; bettlägerige Patienten beim Beziehen des Bettes sicher anleiten.",
+            vocab: ["Klinikbett (Kopf-, Mittel-, Fußteil)", "Bettgitter / Bettseitenteil", "Bettbügel / Aufrichthilfe", "Dekubitus (Druckgeschwür)", "Lagerung / Positionswechsel", "Drainagebeutel", "Bettlaken einspannen"],
+            phrases: ["Wir möchten Ihr Bett beziehen. Drehen Sie sich bitte über den 'Wäscheberg' nach rechts.", "Halten Sie sich bitte am Bettbügel fest und machen Sie eine Brücke.", "Soll ich Ihr Kopfteil etwas höher oder flacher stellen?"],
+            note: "Dekubitusprophylaxe: Regelmäßige Positionswechsel, faltenfreies Laken und Spezialmatratzen schützen bettlägerige Patienten."
+          },
+          {
+            num: "L12",
+            title: "Schmerzen",
+            pages: "S. 58–61",
+            goals: "Schmerzlokalisation, -stärke (Skala 0–10) und -qualität erfragen; nicht-medikamentöse Pflegemaßnahmen einsetzen.",
+            vocab: ["Schmerzskala (0–10)", "dumpf / stechend / brennend", "pulsierend / krampfartig / einschießend", "Kalt-/Warmkompresse", "Quarkauflage", "Körnerkissen", "Pfefferminzöl", "Wärmflasche"],
+            phrases: ["Wie stark sind Ihre Schmerzen auf einer Skala von 0 bis 10?", "Wie fühlen sich Ihre Schmerzen an? Werden sie bei Bewegung stärker?", "Wenn man Blähungen hat, hilft eine Bauchmassage oder eine Wärmflasche."],
+            note: "Schmerzerfassung: Neben der Intensität sind Begleitsymptome (Übelkeit, Licht-/Geräuschempfindlichkeit) entscheidend."
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: "Arzneimittel",
+        pages: "Seiten 63–76",
+        path: "clinical",
+        desc: "Atemwegstherapie bei COPD, Packungsbeilagen verstehen, Medikamente sicher richten und Therapietreue fördern.",
+        ausstieg: {
+          title: "Therapietreue (Compliance) fördern",
+          goals: "Ursachen von Non-Compliance erkennen und Strategien zur Patientenedukation und Medikamentensicherheit anwenden.",
+          vocab: ["Therapietreue (Compliance)", "Multimedikation", "Retardpräparat", "Patientenedukation", "Patiententagebuch", "Monitoring"],
+          phrases: ["Vertrauen und ausführliche Aufklärung über Folgeerkrankungen fördern die Therapietreue.", "Bei Multimedikation helfen Kombinations- oder Retardpräparate."],
+          note: "Praxiswissen: Jede fünfte Medikamentenpackung landet ungenutzt im Müll – gezielte Beratung verhindert Krankenhausaufenthalte."
+        },
+        lessons: [
+          {
+            num: "L13",
+            title: "Therapeutische Maßnahmen bei COPD",
+            pages: "S. 64–67",
+            goals: "Krankheitsbild COPD verstehen und Patienten Schritt für Schritt in die Anwendung eines Dosieraerosols einweisen.",
+            vocab: ["COPD", "Bronchien", "Lungenbläschen (Alveolen)", "Atemnot (Dyspnoe)", "Auswurf (Sputum)", "Dosieraerosol / Spray", "Bedarfsmedikation", "Kortison", "Wirkstoffbehälter"],
+            phrases: ["Schütteln Sie das Dosieraerosol kräftig und legen Sie den Kopf leicht in den Nacken.", "Drücken Sie auf den Wirkstoffbehälter und atmen Sie tief ein.", "Halten Sie etwa zehn Sekunden lang die Luft an und atmen Sie langsam durch die Nase aus."],
+            note: "Wichtiger Hinweis: Nach der Inhalation von kortisonhaltigen Sprays immer den Mund ausspülen (Soorprophylaxe)!"
+          },
+          {
+            num: "L14",
+            title: "Packungsbeilagen",
+            pages: "S. 68–71",
+            goals: "Informationen zu Darreichungsformen, Dosierung und Verabreichungswegen aus Beipackzetteln entnehmen.",
+            vocab: ["Filmtablette", "Brausetablette", "Zäpfchen (Suppositorium)", "Augentropfen (Bindehautsack)", "Salbenverband", "Lösung", "oral / rektal / subkutan / intravenös", "Einzel-/Tagesdosis"],
+            phrases: ["Die Brausetablette wird in einem Glas Trinkwasser aufgelöst.", "Die Salbe wird auf die betroffenen Hautpartien aufgetragen und mit Mull abgedeckt.", "Das Zäpfchen wird tief in den After eingeführt."],
+            note: "Verabreichungswege: Enteral (oral, rektal), parenteral (s.c., i.v., i.m.) und transdermal über Haut/Schleimhäute."
+          },
+          {
+            num: "L15",
+            title: "Medikamente richten und einnehmen",
+            pages: "S. 72–75",
+            goals: "Die 7 Regeln zum sicheren Richten von Medikamenten anwenden; Patienten über Einnahme und Wechselwirkungen aufklären.",
+            vocab: ["Tablettendispenser", "Tablettenteiler", "Bruchrille", "Blister", "Schmelztablette", "Dragee", "Verfalldatum", "Wechselwirkung", "nüchtern"],
+            phrases: ["Stellen Sie dreimal sicher, dass Sie das richtige Arzneimittel gerichtet haben.", "Nehmen Sie die Tablette unzerkaut mit ausreichend Flüssigkeit ein.", "Während der Einnahme dürfen Sie keine Grapefruitprodukte zu sich nehmen."],
+            note: "Sicherheitsregel: Flüssige Medikamente, Schmelztabletten und Bedarfsmedikamente erst unmittelbar vor der Einnahme richten."
+          }
+        ]
+      },
+      {
+        id: 6,
+        title: "Untersuchungen",
+        pages: "Seiten 77–90",
+        path: "emergency",
+        desc: "Bildgebende Verfahren, Endoskopie-Vorbereitung, Gewinnung von Stuhl-/Urinproben und venöse Blutabnahme.",
+        ausstieg: {
+          title: "Vorsorgeuntersuchungen",
+          goals: "Gesetzliche Früherkennungsprogramme in Deutschland nach Altersgruppen und Zielsetzung überblicken.",
+          vocab: ["Früherkennung", "Check-up (ab 35)", "Mammografie-Screening", "Koloskopie (Darmspiegelung)", "Pap-Test", "Guajak-Test"],
+          phrases: ["Der Check-up ab 35 dient der Früherkennung von Herz-Kreislauf-Erkrankungen und Diabetes.", "Ab 55 Jahren werden zwei Darmspiegelungen im Abstand von zehn Jahren empfohlen."],
+          note: "Prävention: Aufklärung über Vorsorgeuntersuchungen ist ein wichtiger Bestandteil der Gesundheitsberatung."
+        },
+        lessons: [
+          {
+            num: "L16",
+            title: "Diagnostische Geräte und Maßnahmen",
+            pages: "S. 78–81",
+            goals: "Untersuchungsverfahren benennen und Patienten über Ablauf, Vorbereitung und Nachsorge einer Gastroskopie aufklären.",
+            vocab: ["Gastroskopie (Magenspiegelung)", "Koloskopie", "Sonografie (Ultraschall)", "Computertomografie (CT)", "Magnetresonanztomografie (MRT)", "EKG", "Biopsie (Gewebeentnahme)", "Polyp"],
+            phrases: ["Am Untersuchungstag müssen Sie sechs bis acht Stunden nüchtern sein.", "Die Gewebeentnahme ist schmerzfrei, die Untersuchung kann aber unangenehm sein.", "Bei ambulanter Spiegelung dürfen Sie 24 Stunden nicht aktiv am Verkehr teilnehmen."],
+            note: "Nachsorge: Nach einer Rachenbetäubung mindestens eine Stunde nichts essen oder trinken (Verschluckungsgefahr)."
+          },
+          {
+            num: "L17",
+            title: "Stuhl- und Urinuntersuchungen",
+            pages: "S. 82–85",
+            goals: "Patienten verständlich zur Gewinnung von Stuhl-, 24h-Sammelurin- und Mittelstrahlurinproben anleiten.",
+            vocab: ["Stuhlprobenröhrchen", "Steckbecken / Bettpfanne", "Mittelstrahlurin", "24-Stunden-Sammelurin", "Beimengungen (Blut, Eiter, Schleim)", "Hämaturie", "Teerstuhl", "kontaminieren"],
+            phrases: ["Entnehmen Sie an mindestens drei verschiedenen Stellen eine Stuhlprobe.", "Das erste und letzte Drittel Urin wird verworfen, nur das mittlere Drittel wird aufgefangen.", "Trüber Urin ist häufig ein Zeichen für eine Blasenentzündung (Zystitis)."],
+            note: "Einfühlungsvermögen: Ausscheidungen sind oft schambesetzt – klare, ruhige Anleitungen nehmen Patienten die Unsicherheit."
+          },
+          {
+            num: "L18",
+            title: "Blut und Blutabnahme",
+            pages: "S. 86–89",
+            goals: "Bestandteile des Blutes und das Blutbild erklären; Patienten professionell durch die Blutentnahme begleiten.",
+            vocab: ["Erythrozyten", "Leukozyten", "Thrombozyten", "Blutplasma", "Hämoglobin (Hb)", "Hämatokrit (Hk)", "Stauschlauch", "Butterfly-Kanüle", "Abwurfbehälter", "Armbeuge"],
+            phrases: ["Ich werde Ihnen in der Armbeuge Blut abnehmen. Sie spüren gleich einen kleinen Pieks.", "Drücken Sie den Tupfer bitte fest auf die Einstichstelle.", "Ist Ihnen schwindelig? Dann bleiben Sie noch etwas liegen."],
+            note: "Arbeitsschutz: Kanülen nach der Punktion niemals zurückstecken (Recapping), sondern sofort in den Abwurfbehälter entsorgen!"
+          }
+        ]
+      },
+      {
+        id: 7,
+        title: "Notfälle",
+        pages: "Seiten 91–104",
+        path: "emergency",
+        desc: "Skelettanatomie, Sturzereignisse dokumentieren, postoperative Wirbelsäulenpflege und Thromboseprophylaxe.",
+        ausstieg: {
+          title: "Die Notaufnahme & Schockraum",
+          goals: "Abläufe in der klinischen Notaufnahme, interdisziplinäre Schockraumteams und Ersteinschätzung (Triage) verstehen.",
+          vocab: ["Notaufnahme", "Schockraum", "Defibrillator", "Beatmung", "interdisziplinäres Team", "Manchester Triage System"],
+          phrases: ["Im Schockraum gilt das Prinzip 'treat first what kills first'.", "Nach Stabilisierung werden Patienten auf eine Überwachungs- oder Normalstation verlegt."],
+          note: "Notfallmedizin: Schnelle Diagnostik (CT, Sono, EKG) und strukturierte Teamarbeit sichern das Überleben."
+        },
+        lessons: [
+          {
+            num: "L19",
+            title: "Sturzprotokoll und -bericht",
+            pages: "S. 92–95",
+            goals: "Ein Sturzereignis systematisch im Sturzprotokoll erfassen und einen sachlichen Sturzbericht verfassen.",
+            vocab: ["Sturzprotokoll", "stolpern / ausrutschen / stürzen", "Hämatom (Bluterguss)", "Fraktur (Knochenbruch)", "Platzwunde / Schürfwunde", "Hüftprotektor", "bewusstlos", "Rettungsdienst"],
+            phrases: ["Herr/Frau ... ist gestolpert, als er/sie vom Stuhl aufgestanden ist.", "Bei dem Sturz hat sich der Patient eine Schürfwunde und ein Hämatom zugezogen.", "Das Pflegepersonal hat die Vitalzeichen kontrolliert und den Arzt informiert."],
+            note: "Dokumentationspflicht: Lichtverhältnisse, Schuhwerk, Hilfsmittelnutzung und Aussagen des Patienten exakt festhalten."
+          },
+          {
+            num: "L20",
+            title: "Nach einer Bandscheiben-OP",
+            pages: "S. 96–99",
+            goals: "Wirbelsäulenabschnitte benennen; Patienten und Angehörige über Stufenlagerung und rückenschonendes Verhalten beraten.",
+            vocab: ["Hals-/Brust-/Lendenwirbelsäule (HWS, BWS, LWS)", "Bandscheibenvorfall", "Stufenlagerung", "Lagerungswürfel", "Taubheitsgefühl", "Anschlussheilbehandlung (AHB)", "rückenschonend"],
+            phrases: ["Bei der Stufenlagerung liegen die Unterschenkel im 90-Grad-Winkel auf einem Würfel.", "In den ersten Wochen darf man sich nicht nach vorne beugen und nicht in der Körperachse drehen.", "Schwere Gegenstände tragen und einseitige Belastungen müssen vermieden werden."],
+            note: "Mobilisation: Aufstehen nach Bandscheiben-OP erfolgt 'en bloc' über die Seitenlage, um Drehbewegungen der Wirbelsäule zu verhindern."
+          },
+          {
+            num: "L21",
+            title: "Menschen mit Thromboserisiko",
+            pages: "S. 100–103",
+            goals: "Thromboserisiko mithilfe einer Risikoskala einschätzen und prophylaktische Maßnahmen erklären.",
+            vocab: ["Tiefe Beinvenenthrombose", "Gerinnungshemmer / Antikoagulans", "Heparin", "Kompressionsstrumpf", "frühe Mobilisation", "Varizen (Krampfadern)", "pAVK", "Wochenbett"],
+            phrases: ["Die wichtigste Maßnahme zur Thromboseprophylaxe ist die Verabreichung von Antikoagulanzien.", "Auch das Tragen von Kompressionsstrümpfen und frühe Mobilisation beugen Thrombosen vor.", "Die Patientin hat ein hohes Thromboserisiko."],
+            note: "Risikofaktoren: Immobilität, Operationen, Gerinnungsstörungen, Malignome, Schwangerschaft/Wochenbett und Rauchen."
+          }
+        ]
+      },
+      {
+        id: 8,
+        title: "Als Gesundheits- und Krankenpfleger/-in arbeiten",
+        pages: "Seiten 105–118",
+        path: "station",
+        desc: "Ganzkörperwaschung im Bett, Berufsbild und Ausbildung in Deutschland sowie hygienische Händedesinfektion.",
+        ausstieg: {
+          title: "Das duale Pflege-Studium",
+          goals: "Akademische Qualifizierungswege in der Pflege (Ausbildung + Bachelor Pflegewissenschaften in 4,5 Jahren) kennenlernen.",
+          vocab: ["duales Studium", "ausbildungsintegrierend", "Pflegewissenschaften", "staatliche Prüfung", "Bachelor-Abschluss"],
+          phrases: ["Ausbildungsintegrierend heißt, dass man eine Ausbildung macht und gleichzeitig studiert.", "Nach viereinhalb Jahren hat man eine Berufsausbildung und einen Hochschulabschluss."],
+          note: "Karriereweg: Die Pflege in Deutschland bietet sowohl klassische Fachweiterbildungen als auch akademische Studiengänge."
+        },
+        lessons: [
+          {
+            num: "L22",
+            title: "Patienten waschen",
+            pages: "S. 106–109",
+            goals: "Den Ablauf einer Ganzkörperwaschung (Vorbereitung, Durchführung, Nachbereitung) strukturiert beschreiben.",
+            vocab: ["Ganzkörperwaschung (GKW)", "Waschschüssel", "Einmalwaschlappen", "Sichtschutz", "aktivierende Pflege", "trocken tupfen", "Beobachtungen dokumentieren"],
+            phrases: ["Zuerst füllst du zwei Waschschüsseln mit Wasser und stellst einen Sichtschutz auf.", "Beim Waschen legst du immer ein Handtuch unter und trocknest alle Körperteile sorgfältig ab.", "Für den Genitalbereich benutzt du frisches Wasser und einen Einmalwaschlappen."],
+            note: "Hygiene-Prinzip: Immer von 'sauber nach unrein' arbeiten und für Oberkörper und Intimbereich getrennte Utensilien verwenden."
+          },
+          {
+            num: "L23",
+            title: "Tätigkeiten und Ausbildung",
+            pages: "S. 110–113",
+            goals: "Über Ausbildungsvoraussetzungen, theoretische/praktische Stunden und tägliche Aufgaben auf Station berichten.",
+            vocab: ["Berufsfachschule", "theoretische / praktische Ausbildung", "Visite", "Verbandswechsel", "Schiene anlegen", "Spritze setzen", "Arzneimittelbestand"],
+            phrases: ["Die Ausbildung dauert drei Jahre und besteht aus theoretischem und praktischem Unterricht.", "Zu meinen wichtigsten Aufgaben gehören Visitenbegleitung, Wundversorgung und Dokumentation.", "Besonders spannend finde ich, dass ich immer wieder neue Krankheitsbilder kennenlerne."],
+            note: "Wortbildung: Nomen auf -ung (Planung, Versorgung) und -ion (Dokumentation, Mobilisation) aus Verben ableiten."
+          },
+          {
+            num: "L24",
+            title: "Die hygienische Händedesinfektion",
+            pages: "S. 114–117",
+            goals: "Vom ersten Tag auf Station berichten; Regeln und Durchführung der hygienischen Händedesinfektion erklären.",
+            vocab: ["Händedesinfektion", "Desinfektionsmittelspender", "Einwirkzeit (mind. 30 Sek.)", "Schweigepflicht", "Schutzimpfung", "aseptisch", "infektiös"],
+            phrases: ["Du drückst mit dem Unterarm zwei- bis dreimal auf den Spender.", "Du musst deine Hände mindestens 30 Sekunden lang gründlich einreiben – auch Daumen und Fingerkuppen.", "Wichtig ist, dass die Hände vorher trocken sind und während der Einwirkzeit feucht bleiben."],
+            note: "Basishygiene: Kein Schmuck, keine Armbanduhren und kurze, unlackierte Fingernägel sind Pflicht im Pflegedienst."
+          }
+        ]
+      }
+    ];
+
+    const vocabularyData = [
+      { term: "die Appendizitis", latin: "Blinddarmentzündung", category: "Anatomie & Symptome", def: "Akute Entzündung des Wurmfortsatzes (Appendix vermiformis) im rechten Unterbauch." },
+      { term: "die Dyspnoe", latin: "Atemnot", category: "Anatomie & Symptome", def: "Subjektiv empfundene Erschwerung der Atmung, z. B. bei COPD oder Herzinsuffizienz." },
+      { term: "das Hämatom", latin: "Bluterguss", category: "Anatomie & Symptome", def: "Blutaustritt aus verletzten Blutgefäßen ins Körpergewebe, häufig nach Stürzen." },
+      { term: "die Emesis / Nausea", latin: "Erbrechen / Übelkeit", category: "Anatomie & Symptome", def: "Häufige Begleitsymptome bei gastrointestinalen Infekten, Schmerzen oder Medikamentenunverträglichkeit." },
+      { term: "der Dekubitus", latin: "Druckgeschwür", category: "Anatomie & Symptome", def: "Lokale Schädigung der Haut und des darunterliegenden Gewebes durch längerfristige Druckbelastung." },
+      { term: "die Hypertonie / Hypotonie", latin: "Bluthochdruck / niedriger Blutdruck", category: "Vitalwerte & Diagnostik", def: "Dauerhaft erhöhte Blutdruckwerte (> 140/90 mmHg) bzw. niedrige Werte (< 105/60 mmHg)." },
+      { term: "die Tachykardie / Bradykardie", latin: "beschleunigter / verlangsamter Puls", category: "Vitalwerte & Diagnostik", def: "Herzfrequenz über 90 Schläge/Min. (Tachykardie) oder unter 60 Schläge/Min. (Bradykardie)." },
+      { term: "die Gastroskopie", latin: "Magenspiegelung (ÖGD)", category: "Vitalwerte & Diagnostik", def: "Endoskopische Untersuchung von Speiseröhre, Magen und Zwölffingerdarm mithilfe eines Gastroskops." },
+      { term: "die Biopsie", latin: "Gewebeentnahme", category: "Vitalwerte & Diagnostik", def: "Entnahme einer kleinen Gewebeprobe zur mikroskopischen Untersuchung auf krankhafte Veränderungen." },
+      { term: "der Mittelstrahlurin", latin: "Urinprobe (mittleres Drittel)", category: "Vitalwerte & Diagnostik", def: "Saubere Uringewinnung, bei der die erste und letzte Portion verworfen und nur der mittlere Strahl aufgefangen wird." },
+      { term: "das Antikoagulans", latin: "Gerinnungshemmer (z. B. Heparin)", category: "Arzneimittel & Therapie", def: "Medikament zur Hemmung der Blutgerinnung, wichtigste Maßnahme zur Thromboseprophylaxe." },
+      { term: "das Dosieraerosol", latin: "Inhalationsspray", category: "Arzneimittel & Therapie", def: "Inhalator zur Verabreichung von Medikamenten direkt in die Bronchien (z. B. bei COPD oder Asthma)." },
+      { term: "die Nahrungskarenz", latin: "Verzicht auf Nahrung", category: "Arzneimittel & Therapie", def: "Zeitlich begrenzter Verzicht auf feste Nahrung und/oder Flüssigkeit, z. B. vor Operationen oder Gastroskopie." },
+      { term: "das Suppositorium", latin: "Zäpfchen", category: "Arzneimittel & Therapie", def: "Arzneiform zur rektalen Einführung in den Enddarm." },
+      { term: "die Stufenlagerung", latin: "90-Grad-Lagerung der Beine", category: "Pflege & Hygiene", def: "Entlastende Rückenlagerung mit Unterschenkeln auf einem Lagerungswürfel (z. B. nach Bandscheiben-OP)." },
+      { term: "die Dienstübergabe", latin: "Schichtwechsel-Gespräch", category: "Pflege & Hygiene", def: "Strukturierte Informationsweitergabe zwischen den Schichten (Früh-, Spät-, Nachtdienst) über Zustand und Maßnahmen." },
+      { term: "die Schweigepflicht", latin: "Schutz von Patientendaten", category: "Pflege & Hygiene", def: "Gesetzliche Pflicht aller Mitarbeitenden im Gesundheitswesen, Patientendaten streng vertraulich zu behandeln." },
+      { term: "aseptisch", latin: "keimfrei", category: "Pflege & Hygiene", def: "Frei von Krankheitserregern; vor aseptischen Tätigkeiten ist eine hygienische Händedesinfektion Pflicht." }
+    ];
+
+    const quizQuestions = [
+      {
+        q: "Welche Maßnahme gehört zur Vorbereitung einer hygienischen Händedesinfektion?",
+        options: [
+          "Die Hände zuerst mit Wasser anfeuchten, damit sich das Mittel besser verteilt.",
+          "Armbanduhr und Ringe ablegen und sicherstellen, dass die Hände trocken sind.",
+          "Den Spender mit der flachen Handfläche zweimal kräftig herunterdrücken."
+        ],
+        correct: 1,
+        explanation: "Richtig! Schmuck und Uhren sind auf Station verboten. Die Hände müssen vor der Desinfektion trocken sein, und der Spender wird mit dem Unterarm bedient."
+      },
+      {
+        q: "Was bedeutet der medizinische Fachbegriff 'Appendektomie'?",
+        options: [
+          "Eine akute Entzündung des Blinddarms",
+          "Die operative Entfernung des Wurmfortsatzes",
+          "Eine Spiegelung des Dickdarms"
+        ],
+        correct: 1,
+        explanation: "Genau! Die Endung '-ektomie' bezeichnet die operative Entfernung (hier der Appendix vermiformis), während '-itis' für eine Entzündung steht."
+      },
+      {
+        q: "Ein Patient hat Fieberanstieg mit starkem Schüttelfrost und kalter, blasser Haut. Was tun Sie?",
+        options: [
+          "Sofort kühlende Wadenwickel anlegen und die Decke entfernen.",
+          "Bettruhe verordnen, warme Getränke anbieten und zusätzliche Decken geben.",
+          "Das Zimmer stark abkühlen und das Fenster weit öffnen."
+        ],
+        correct: 1,
+        explanation: "Richtig! Solange der Patient friert (Fieberanstieg), braucht der Körper Wärme und Ruhe. Kühlende Maßnahmen dürfen erst auf der Fieberhöhe bei Hitzegefühl erfolgen."
+      },
+      {
+        q: "Was müssen Sie bei der Gewinnung einer Mittelstrahlurinprobe beachten?",
+        options: [
+          "Den allerersten Morgenurin vollständig auffangen.",
+          "Das erste und letzte Drittel verwerfen und nur das mittlere Drittel auffangen.",
+          "Den Urin 24 Stunden lang in einem großen Sammelgefäß sammeln."
+        ],
+        correct: 1,
+        explanation: "Korrekt! Durch das Verwerfen des ersten Urinstrahls werden Keime aus der Harnröhre ausgespült, sodass die Probe nicht verunreinigt wird."
+      },
+      {
+        q: "Welche Aussage zur Stufenlagerung nach einer Bandscheiben-OP ist richtig?",
+        options: [
+          "Der Patient liegt auf dem Bauch mit überstreckter Wirbelsäule.",
+          "Der Patient liegt auf dem Rücken, Hüfte und Knie bilden einen 90-Grad-Winkel.",
+          "Der Patient sitzt aufrecht auf der Bettkante und beugt sich nach vorne."
+        ],
+        correct: 1,
+        explanation: "Richtig! Bei der Stufenlagerung liegen die Unterschenkel auf einem Lagerungswürfel (90°-Winkel), was die Lendenwirbelsäule optimal entlastet."
+      },
+      {
+        q: "Welche Regel gilt beim Richten von Medikamenten?",
+        options: [
+          "Tropfen und Schmelztabletten können schon am Vorabend gerichtet werden.",
+          "Tabletten ohne Bruchrille darf man nicht teilen.",
+          "Medikamente werden erst unmittelbar vor der Verabreichung oder nach der 3-fach-Kontrolle gerichtet; flüssige Mittel erst kurz vor der Einnahme."
+        ],
+        correct: 2,
+        explanation: "Genau! Flüssige Medikamente, Schmelztabletten und Bedarfsmedikamente werden erst kurz vor der Einnahme gerichtet. Tabletten ohne Bruchrille teilt man mit einem Tablettenteiler."
+      },
+      {
+        q: "Welcher Blutdruckwert gilt dauerhaft als Hypertonie?",
+        options: [
+          "Über 140 zu 90 mmHg",
+          "Unter 105 zu 60 mmHg",
+          "Genau 120 zu 80 mmHg"
+        ],
+        correct: 0,
+        explanation: "Richtig! Liegt die Systole dauerhaft über 140 mmHg und die Diastole über 90 mmHg, spricht man von Bluthochdruck (Hypertonie)."
+      },
+      {
+        q: "Welches Hilfsmittel ist die wichtigste medikamentöse Maßnahme zur Thromboseprophylaxe?",
+        options: [
+          "Ein Analgetikum",
+          "Ein Antikoagulans (Gerinnungshemmer wie Heparin)",
+          "Ein Diuretikum"
+        ],
+        correct: 1,
+        explanation: "Korrekt! Gerinnungshemmer (Antikoagulanzien) verlangsamen die Blutgerinnung und beugen zusammen mit Kompressionsstrümpfen und Mobilisation einer Thrombose vor."
+      }
+    ];
+
+    // State
+    let completedLessons = JSON.parse(localStorage.getItem('pflege_completed_lessons') || '[]');
+    let currentPath = 'all';
+    let currentSearch = '';
+    let activeModalLessonKey = null;
+    let currentQuizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    // Render Modules
+    function renderModules() {
+      const grid = document.getElementById('modulesGrid');
+      grid.innerHTML = '';
+
+      const filtered = modulesData.filter(mod => {
+        const matchesPath = currentPath === 'all' || mod.path === currentPath;
+        if (!matchesPath) return false;
+        if (!currentSearch.trim()) return true;
+
+        const q = currentSearch.toLowerCase();
+        const inMod = mod.title.toLowerCase().includes(q) || mod.desc.toLowerCase().includes(q) || mod.ausstieg.title.toLowerCase().includes(q);
+        const inLessons = mod.lessons.some(l =>
+          l.title.toLowerCase().includes(q) ||
+          l.goals.toLowerCase().includes(q) ||
+          l.vocab.some(v => v.toLowerCase().includes(q))
+        );
+        return inMod || inLessons;
+      });
+
+      document.getElementById('moduleCountText').textContent =
+        filtered.length === 8
+          ? 'Alle 8 Module werden angezeigt'
+          : `${filtered.length} von 8 Modulen entsprechen Ihrer Auswahl`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1/-1; text-align: center; padding: 3rem; background: white; border-radius: 16px; border: 1px solid var(--border-light);">
+            <h3 style="margin-bottom: 0.5rem;">Keine passenden Lektionen gefunden</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">Versuchen Sie einen anderen Suchbegriff oder setzen Sie die Filter zurück.</p>
+            <button class="btn-primary" onclick="clearSearch(); filterByPath('all');">Alle Module anzeigen</button>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach((mod, idx) => {
+        const card = document.createElement('article');
+        card.className = 'module-card';
+        card.style.animationDelay = `${idx * 0.04}s`;
+
+        const lessonsHtml = mod.lessons.map(lesson => {
+          const key = `${mod.id}-${lesson.num}`;
+          const isDone = completedLessons.includes(key);
+          return `
+            <li>
+              <button class="lesson-btn" onclick="openLessonModal(${mod.id}, '${lesson.num}')">
+                <div class="lesson-btn-left">
+                  <span class="lesson-num">${lesson.num}</span>
+                  <span class="lesson-name">${lesson.title}</span>
+                </div>
+                <span class="lesson-status ${isDone ? 'done' : ''}">
+                  ${isDone ? '✓ Gelernt' : 'Öffnen →'}
+                </span>
+              </button>
+            </li>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div>
+            <div class="module-header">
+              <span class="module-number">Modul ${mod.id}</span>
+              <span class="module-pages">${mod.pages}</span>
+            </div>
+            <h3 class="module-title">${mod.title}</h3>
+            <p class="module-desc">${mod.desc}</p>
+            <ul class="lesson-list">${lessonsHtml}</ul>
+          </div>
+          <div class="module-footer">
+            <span>Berufskunde-Ausstieg:</span>
+            <button class="ausstieg-chip" onclick="openAusstiegModal(${mod.id})">
+              📖 ${mod.ausstieg.title}
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Filter & Search
+    function filterByPath(path) {
+      currentPath = path;
+      document.querySelectorAll('.path-card').forEach(el => el.classList.remove('active-filter'));
+      document.getElementById('path-all').classList.toggle('active', path === 'all');
+      if (path !== 'all') {
+        const target = document.getElementById(`path-${path}`);
+        if (target) target.classList.add('active-filter');
+      }
+      renderModules();
+    }
+
+    function handleSearch(val) {
+      currentSearch = val;
+      document.getElementById('searchClear').style.display = val.trim() ? 'inline-block' : 'none';
+      renderModules();
+    }
+
+    function clearSearch() {
+      currentSearch = '';
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      document.getElementById('searchClear').style.display = 'none';
+      renderModules();
+    }
+
+    // Modal Logic
+    function openLessonModal(modId, lessonNum) {
+      const mod = modulesData.find(m => m.id === modId);
+      const lesson = mod.lessons.find(l => l.num === lessonNum);
+      activeModalLessonKey = `${modId}-${lessonNum}`;
+
+      document.getElementById('modalBadge').textContent = `Modul ${mod.id}: ${mod.title} · ${lesson.num}`;
+      document.getElementById('modalTitle').textContent = lesson.title;
+      document.getElementById('modalGoals').textContent = lesson.goals;
+      document.getElementById('modalVocab').innerHTML = lesson.vocab.map(v => `<span class="vocab-pill">${v}</span>`).join('');
+      document.getElementById('modalPhrases').innerHTML = lesson.phrases.map(p => `<div class="phrase-item">„${p}“</div>`).join('');
+      document.getElementById('modalNote').innerHTML = `<strong>Praxis- & Sprachhinweis:</strong> ${lesson.note}`;
+      document.getElementById('modalPageRef').textContent = `Lehrwerk-Referenz: ${lesson.pages}`;
+
+      const btn = document.getElementById('toggleCompleteBtn');
+      btn.style.display = 'inline-block';
+      updateModalCompleteButton();
+
+      document.getElementById('lessonModal').classList.add('open');
+    }
+
+    function openAusstiegModal(modId) {
+      const mod = modulesData.find(m => m.id === modId);
+      const a = mod.ausstieg;
+      activeModalLessonKey = null;
+
+      document.getElementById('modalBadge').textContent = `Modul ${mod.id} · Ausstieg & Berufskunde`;
+      document.getElementById('modalTitle').textContent = a.title;
+      document.getElementById('modalGoals').textContent = a.goals;
+      document.getElementById('modalVocab').innerHTML = a.vocab.map(v => `<span class="vocab-pill">${v}</span>`).join('');
+      document.getElementById('modalPhrases').innerHTML = a.phrases.map(p => `<div class="phrase-item">„${p}“</div>`).join('');
+      document.getElementById('modalNote').innerHTML = `<strong>Hintergrundwissen:</strong> ${a.note}`;
+      document.getElementById('modalPageRef').textContent = `Modulabschluss · ${mod.pages}`;
+      document.getElementById('toggleCompleteBtn').style.display = 'none';
+
+      document.getElementById('lessonModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('lessonModal').classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'lessonModal') closeModal();
+    }
+
+    function toggleLessonComplete() {
+      if (!activeModalLessonKey) return;
+      const idx = completedLessons.indexOf(activeModalLessonKey);
+      if (idx === -1) {
+        completedLessons.push(activeModalLessonKey);
+      } else {
+        completedLessons.splice(idx, 1);
+      }
+      localStorage.setItem('pflege_completed_lessons', JSON.stringify(completedLessons));
+      updateModalCompleteButton();
+      updateProgressUI();
+      renderModules();
+    }
+
+    function updateModalCompleteButton() {
+      const btn = document.getElementById('toggleCompleteBtn');
+      const isDone = completedLessons.includes(activeModalLessonKey);
+      btn.textContent = isDone ? '✓ Abgeschlossen (Rückgängig)' : '✓ Als gelernt markieren';
+      btn.style.background = isDone ? '#15803d' : 'var(--primary)';
+    }
+
+    function updateProgressUI() {
+      const count = completedLessons.length;
+      document.getElementById('progressText').textContent = `${count} / 24 Lektionen`;
+      document.getElementById('progressBar').style.width = `${(count / 24) * 100}%`;
+    }
+
+    // View Navigation
+    function switchView(viewName) {
+      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+      document.getElementById(`view-${viewName}`).classList.add('active');
+
+      document.querySelectorAll('.nav-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.view === viewName);
+      });
+    }
+
+    // Vocabulary Cards
+    function renderVocab(category = 'all') {
+      const grid = document.getElementById('vocabGrid');
+      const items = category === 'all' ? vocabularyData : vocabularyData.filter(v => v.category === category);
+      grid.innerHTML = items.map(item => `
+        <div class="flashcard" onclick="this.classList.toggle('revealed')">
+          <div>
+            <div class="flashcard-category">${item.category}</div>
+            <div class="flashcard-term">${item.term}</div>
+            <div class="flashcard-latin">${item.latin}</div>
+            <div class="flashcard-def">${item.def}</div>
+          </div>
+          <div class="flashcard-hint">Klicken für Erklärung ↻</div>
+        </div>
+      `).join('');
+    }
+
+    function filterVocab(cat, btn) {
+      document.querySelectorAll('#vocabFilters .filter-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderVocab(cat);
+    }
+
+    // Quiz Logic
+    function renderQuiz() {
+      quizAnswered = false;
+      const qObj = quizQuestions[currentQuizIndex];
+      document.getElementById('quizCounter').textContent = `Frage ${currentQuizIndex + 1} von ${quizQuestions.length}`;
+      document.getElementById('quizScore').textContent = `Punkte: ${quizScore}`;
+      document.getElementById('quizQuestion').textContent = qObj.q;
+      document.getElementById('quizFeedback').style.display = 'none';
+      document.getElementById('quizNextBtn').style.display = 'none';
+
+      const optionsDiv = document.getElementById('quizOptions');
+      optionsDiv.innerHTML = qObj.options.map((opt, idx) => `
+        <button class="quiz-option" onclick="selectAnswer(${idx}, this)">${opt}</button>
+      `).join('');
+    }
+
+    function selectAnswer(selectedIdx, btn) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const qObj = quizQuestions[currentQuizIndex];
+      const buttons = document.querySelectorAll('.quiz-option');
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === qObj.correct) b.classList.add('correct');
+      });
+
+      if (selectedIdx === qObj.correct) {
+        quizScore++;
+        document.getElementById('quizScore').textContent = `Punkte: ${quizScore}`;
+      } else {
+        btn.classList.add('wrong');
+      }
+
+      const fb = document.getElementById('quizFeedback');
+      fb.textContent = qObj.explanation;
+      fb.style.display = 'block';
+
+      const nextBtn = document.getElementById('quizNextBtn');
+      nextBtn.textContent = currentQuizIndex < quizQuestions.length - 1 ? 'Nächste Frage →' : 'Ergebnis anzeigen';
+      nextBtn.style.display = 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentQuizIndex < quizQuestions.length - 1) {
+        currentQuizIndex++;
+        renderQuiz();
+      } else {
+        const container = document.querySelector('.practice-container');
+        container.innerHTML = `
+          <div style="text-align: center; padding: 1.5rem 0;">
+            <div class="hero-eyebrow">Praxis-Check abgeschlossen</div>
+            <h2 style="font-size: 1.75rem; margin-bottom: 0.5rem;">${quizScore} von ${quizQuestions.length} Punkten erreicht!</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Sie haben die wichtigsten Fachbegriffe und Pflegestandards aus <em>Menschen im Beruf – Pflege A2</em> trainiert.</p>
+            <button class="btn-primary" onclick="resetQuiz()">Übung neu starten</button>
+          </div>
+        `;
+      }
+    }
+
+    function resetQuiz() {
+      currentQuizIndex = 0;
+      quizScore = 0;
+      document.querySelector('.practice-container').innerHTML = `
+        <div class="quiz-meta">
+          <span id="quizCounter"></span>
+          <span id="quizScore"></span>
+        </div>
+        <div class="quiz-question" id="quizQuestion"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <div style="display: flex; justify-content: flex-end;">
+          <button class="btn-primary" id="quizNextBtn" onclick="nextQuestion()" style="display: none;"></button>
+        </div>
+      `;
+      renderQuiz();
+    }
+
+    // Keyboard escape for modal
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Initialize
+    updateProgressUI();
+    renderModules();
+    renderVocab();
+    renderQuiz();
+  </script>
 </body>
 </html>
